@@ -1,0 +1,24 @@
+services:
+    db:
+        image: mysql:8.0
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: 1234567
+            MYSQL_DATABASE: minimal_api
+        ports:
+            - "3306:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql
+
+    app:
+        build: ./MinimalsApi
+        ports:
+            - "5000:80"
+        depends_on:
+            - db
+        environment:
+            - ASPNETCORE_ENVIRONMENT=Development
+            - ConnectionStrings__MySql=Server=db;Database=minimal_api;Uid=root;Pwd=1234567;
+
+volumes:
+    mysql_data:
